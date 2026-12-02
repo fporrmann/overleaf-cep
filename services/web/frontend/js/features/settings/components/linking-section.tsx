@@ -6,6 +6,7 @@ import { SSOLinkingWidget } from './linking/sso-widget'
 import getMeta from '../../../utils/meta'
 import { useBroadcastUser } from '@/shared/hooks/user-channel/use-broadcast-user'
 import Notification from '@/shared/components/notification'
+import NotificationScrolledTo from '@/shared/components/notification-scrolled-to'
 
 const allAvailableIntegrationLinkingWidgets = importOverleafModules(
   'integrationLinkingWidgets'
@@ -176,12 +177,11 @@ function LinkingSection() {
         <>
           <h3 id="linked-accounts">{t('linked_accounts')}</h3>
           {ssoErrorMessage ? (
-            <div className="notification-list">
-              <Notification
-                type="error"
-                content={`${t('sso_link_error')}: ${ssoErrorMessage}`}
-              />
-            </div>
+            <NotificationScrolledTo
+              type="error"
+              content={`${t('sso_link_error')}: ${ssoErrorMessage}`}
+              id="sso-link-error"
+            />
           ) : null}
           <div className="settings-widgets-container">
             {Object.values(subscriptions).map(
