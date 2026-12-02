@@ -4,6 +4,7 @@ import Settings from '@overleaf/settings'
 import AuthenticationController from '../../../../../app/src/Features/Authentication/AuthenticationController.mjs'
 import UserController from '../../../../../app/src/Features/User/UserController.mjs'
 import ThirdPartyIdentityManager from '../../../../../app/src/Features/User/ThirdPartyIdentityManager.mjs'
+import Errors from '../../../../../app/src/Features/Errors/Errors.js'
 import OIDCAuthenticationManager from './OIDCAuthenticationManager.mjs'
 
 const OIDCAuthenticationController = {
@@ -123,6 +124,9 @@ const OIDCAuthenticationController = {
       await OIDCAuthenticationManager.promises.linkAccount(userId, profile, auditLog)
     } catch (error) {
       logger.error(error.info, error.message)
+      if (error instanceof Errors.ThirdPartyIdentityExistsError) {
+        req.session.ssoErrorMessage = req.i18n.translate('sso_account_already_linked')
+      }
       return {
         user: true,
         info: {
